@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 250, 250, 250;
+  --background-end-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: white;
+}
+
+/* Mapbox GL Draw Styles */
+@import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css';
+
+/* Custom Overrides for Drawing Tools */
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn {
+  width: 48px !important;
+  height: 48px !important;
+  background-size: 28px 28px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.mapboxgl-ctrl-group.mapboxgl-ctrl {
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: white !important;
+}
+
+.maplibregl-control-container {
+  z-index: 50 !important;
+}

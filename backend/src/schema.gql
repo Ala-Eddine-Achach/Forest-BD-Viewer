@@ -1,0 +1,144 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthPayload {
+  accessToken: String!
+  refreshToken: String!
+  user: User!
+}
+
+input BoundsInput {
+  east: Float!
+  north: Float!
+  south: Float!
+  west: Float!
+}
+
+type CadastralParcel {
+  communeCode: String
+  geojson: String!
+  id: ID!
+  parcelId: String!
+  section: String
+  surfaceArea: Float
+}
+
+type Commune {
+  code: String!
+  departmentCode: String!
+  geojson: String
+  id: ID!
+  name: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Department {
+  code: String!
+  geojson: String
+  id: ID!
+  name: String!
+  regionCode: String!
+}
+
+type ForestData {
+  ageClass: String
+  communeCode: String
+  density: String
+  geojson: String!
+  id: ID!
+  species: String!
+  surfaceArea: Float
+}
+
+input ForestFiltersInput {
+  maxSurface: Float
+  minSurface: Float
+  species: [String!]
+}
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type MapState {
+  filters: JSONObject
+  id: ID!
+  latitude: Float!
+  longitude: Float!
+  updatedAt: DateTime!
+  zoom: Float!
+}
+
+input MapStateInput {
+  filters: JSONObject
+  latitude: Float!
+  longitude: Float!
+  zoom: Float!
+}
+
+type Mutation {
+  login(input: LoginInput!): AuthPayload!
+  logout: Boolean!
+  refreshToken(refreshToken: String!): AuthPayload!
+  register(input: RegisterInput!): AuthPayload!
+  saveMapState(input: MapStateInput!): MapState!
+}
+
+type Query {
+  analyzeSpatialArea(polygon: JSONObject!): SpatialAnalysisResult!
+  getAvailableSpecies: [String!]!
+  getCadastralParcels(bounds: BoundsInput!): [CadastralParcel!]!
+  getCadastralParcelsByCommune(communeCode: String!): [CadastralParcel!]!
+  getCommune(communeCode: String!): Commune
+  getCommunes(departmentCode: String!): [Commune!]!
+  getDepartments(regionCode: String!): [Department!]!
+  getForestData(bounds: BoundsInput, communeCode: String, filters: ForestFiltersInput): [ForestData!]!
+  getForestDataByCommune(communeCode: String!): [ForestData!]!
+  getMapState: MapState
+  getRegions: [Region!]!
+  me: User!
+}
+
+type Region {
+  code: String!
+  geojson: String
+  id: ID!
+  name: String!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+}
+
+type SpatialAnalysisResult {
+  parcels: [String!]!
+  speciesBreakdown: [SpeciesStat!]!
+  totalArea: Float!
+}
+
+type SpeciesStat {
+  area: Float!
+  percentage: Float!
+  species: String!
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  lastLogin: DateTime
+  mapState: MapState
+  updatedAt: DateTime!
+}
